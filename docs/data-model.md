@@ -1,4 +1,4 @@
-# TurkeyRun: Data model (draft v0.2)
+# TurkeyRun: Data model (draft v0.3)
 
 This starts from the whiteboard tables (CUSTOMER, ORDER_H, ORDER_D, ITEM). It
 adds what calling, pickups, size changes and stock counts need. Column names on
@@ -64,6 +64,12 @@ erDiagram
         int id PK
         string name
     }
+    SEASON {
+        int year PK
+        date first_pickup_day
+        date last_pickup_day
+        bool packing_finished
+    }
 ```
 
 ## "Should turkeys have their own table?"
@@ -77,7 +83,7 @@ Why this keeps ITEM general enough:
 - One order can mix turkeys, ducks and pies, all as lines in ORDER_D pointing at ITEM.
 - A size change just points the order line at a different item.
 - Weights stored as numbers sort correctly, which makes "one size up / one size down" easy.
-- Turkeys are **counted by size** (the Sunday count), not tracked one by one, so
+- Turkeys are **counted by size** (the nightly packing counts), not tracked one by one, so
   there's no need for a table of individual birds.
 
 ## Tables
@@ -129,7 +135,7 @@ turkey comes from the Turkey tent, so only the counter actually used is recorded
 
 The season is the year of `pickup_date`, so the same tables work year after year.
 
-**(Assumption)** An order is picked up all at once, not in parts (requirements, question 3).
+**(Assumption)** An order is picked up all at once, not in parts (requirements, question 6).
 
 ### order_d (one row per item on an order)
 | Column | Type | Notes |
@@ -139,21 +145,30 @@ The season is the year of `pickup_date`, so the same tables work year after year
 | item_id | FK → item | board: Item_PKEY |
 | quantity | integer | board: Quantity |
 
-### runner_call (new: the Turkey tent's to-do list)
-A counter calls an order, and the runner screen shows it until the turkey reaches the counter.
+### runner_call (new: the Turkey tent queue)
+The counter's **Guest here** button adds a row. The runner screen shows every
+`waiting` row, oldest first, and flashes when a new one appears.
 
 | Column | Type | Notes |
 |---|---|---|
-| id | integer, PK | |
+| id | integer, PK | Always goes up, so the runner screen can tell a new call by its id |
 | order_id | FK → order_h | |
 | counter | `store` / `tpt` | Where the runner takes it |
-| called_at | timestamp | The runner screen lists oldest first |
+| called_at | timestamp | Sets the queue order |
 | called_by | FK → staff | |
-| status | `waiting` / `done` / `cancelled` | Becomes `done` when the order is marked picked up |
-| done_at | timestamp, optional | |
+| status | `waiting` / `taken` / `cancelled` | |
+| taken_at | timestamp, optional | When a runner tapped the card |
 
-A call is only allowed while the order is `open` and has no other `waiting` call.
-That catches "already picked up" **before** a runner is sent.
+Rules, each checked and saved as one step:
+- **Guest here** is only allowed while the order is `open` and has no other
+  `waiting` or `taken` call. That catches "already picked up" or "already called"
+  **before** a runner is sent.
+- **Runner tap:** `UPDATE runner_call SET status = 'taken' … WHERE id = ? AND status = 'waiting'`.
+  An accidental double tap changes nothing.
+- **(Assumption)** The runner tap also marks the order picked up and takes the
+  turkeys off the tent count (requirements, question 1).
+- **Undo** at the counter puts the order back to `open` and the turkeys back in the tent count.
+- **Cancel** is only possible while the call is still `waiting`.
 
 ### stock_movement (new: the running count)
 Every time turkeys are counted, moved or leave, a row is added. Rows are never
@@ -163,16 +178,16 @@ edited. To fix a mistake, add a correcting row.
 |---|---|---|
 | id | integer, PK | |
 | item_id | FK → item | Which size |
-| from_place | `barn` / `tent` / empty | Empty = stock coming into the system (the Sunday count) |
+| from_place | `barn` / `tent` / empty | Empty = newly packed stock coming into the system |
 | to_place | `barn` / `tent` / empty | Empty = left with a guest, or written off |
 | quantity | integer | |
-| reason | `sunday_count` / `morning_transfer` / `restock` / `return_to_barn` / `pickup` / `walk_up` / `adjustment` | |
+| reason | `packed` / `morning_transfer` / `restock` / `return_to_barn` / `pickup` / `walk_up` / `undo` / `adjustment` | `packed` = a night's count (Fri / Sat / Sun) |
 | order_id | FK → order_h, optional | Filled in for pickups and walk-ups |
 | created_at, created_by | | |
 
 **Stock at a place** = everything moved in − everything moved out.
 **Total stock** = barn + tent. This is the automated version of today's
-"count on Sunday, then count down from pickups".
+"count each packing night, then count down from pickups".
 
 ### order_event (new: history)
 | Column | Type | Notes |
@@ -182,7 +197,7 @@ edited. To fix a mistake, add a correcting row.
 | at | timestamp | |
 | staff_id | FK → staff | |
 | device_place | `store` / `tpt` / `turkey_tent` | Comes from the device's setting |
-| action | `created` / `edited` / `size_changed` / `called` / `picked_up` / `cancelled` | |
+| action | `created` / `edited` / `size_changed` / `called` / `call_cancelled` / `picked_up` / `pickup_undone` / `cancelled` | |
 | details | JSON | e.g. `{"from": "14–16", "to": "16–18"}` |
 
 ### staff (new)
@@ -193,6 +208,14 @@ edited. To fix a mistake, add a correcting row.
 | active | boolean | |
 
 In Django this can be the built-in user table.
+
+### season (new: settings for each year)
+| Column | Type | Notes |
+|---|---|---|
+| year | integer, PK | e.g. 2027 |
+| first_pickup_day | date | Sun Nov 21, 2027 |
+| last_pickup_day | date | Wed Nov 24, 2027 |
+| packing_finished | boolean | Until it's set, stock numbers show "counts not final" |
 
 ## Key calculations
 
@@ -209,18 +232,28 @@ Check that the bookkeeping balances:
 - *Size change from A to B:* open orders for A go down by 1 and for B up by 1.
   **free(A) +1, free(B) −1.**
 
-**Morning pull sheet for size S on day D:**
+Until packing is finished, `total stock` is still growing, so free numbers are labelled "counts not final".
+
+**Morning pull sheet for size S on day D.** Leftovers go back to the barn every night, so the tent starts empty:
 
 ```
-bring_down(S, D) = max(0, open quantity of S scheduled for day D or earlier − stock of S in tent)
+bring_down(S, D) = open quantity of S scheduled for day D or earlier
 ```
 
 - Orders from earlier days that are still open are included, because guests
   who missed their day often come later.
-- Guests who come **early** are served from what's in the tent. The low-stock
-  warning (requirements, S2) and a recorded `restock` trip cover the gap.
-- If leftovers go back to the barn each night (requirements, question 1),
-  recording the `return_to_barn` empties the tent count, and the sum still works.
+- Guests who come **early** are served from whatever is in the tent. The
+  low-stock warning (requirements, S2) and a recorded `restock` trip cover the gap.
+- Staff record what they **actually** brought down, which may differ from the suggestion.
+
+**End-of-day return for size S:**
+
+```
+expected_left(S) = brought down + restocks − picked up − walk-ups   (for today, in the tent)
+```
+
+Staff enter what they actually carry back to the barn. A difference means a
+pickup that wasn't recorded or a miscount, and it is flagged so it can be fixed with an `adjustment`.
 
 **No double pickups, at the database level.** Marking picked up is one step:
 `UPDATE order_h SET status = 'picked_up', … WHERE id = ? AND status = 'open'`.
