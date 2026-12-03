@@ -1,0 +1,13 @@
+stateDiagram-v2
+    direction LR
+    state "Order" as O {
+        [*] --> open: saved
+        open --> complete: runner taps Clear
+        complete --> open: Reopen (mistake)
+        open --> cancelled: Cancel order
+    }
+    state "Runner call" as RCALL {
+        [*] --> waiting: Guest here
+        waiting --> cleared: runner taps Clear
+        waiting --> withdrawn: counter cancels
+    }

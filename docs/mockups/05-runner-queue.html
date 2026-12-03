@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Mockup: Runner Queue</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; background: #f2f2f2;
+       color: #222; width: 1180px; height: 820px; overflow: hidden; position: relative; }
+.top { height: 56px; background: #3a3a3a; color: #fff; display: flex; align-items: center;
+       padding: 0 18px; gap: 14px; }
+.burger { font-size: 28px; line-height: 1; }
+.title { font-size: 20px; font-weight: 600; }
+.device { margin-left: auto; border: 1px solid #aaa; border-radius: 14px; padding: 4px 12px; font-size: 14px; }
+.stamp { position: absolute; right: 12px; bottom: 10px; font-size: 12px; color: #777;
+         border: 1px dashed #aaa; padding: 3px 8px; background: #fff; }
+.page { padding: 18px; }
+.row { display: flex; gap: 18px; }
+.box { background: #fff; border: 2px solid #999; border-radius: 8px; padding: 14px 16px; }
+.btn { display: inline-block; border: 2px solid #555; border-radius: 8px; padding: 10px 16px;
+       background: #fff; font-weight: 600; font-size: 15px; }
+.btn.primary { background: #444; color: #fff; border-color: #444; }
+.btn.big { font-size: 24px; padding: 18px 30px; }
+.btn.disabled { opacity: .3; }
+.alert { border: 2px solid #444; background: #e4e4e4; border-radius: 8px; padding: 10px 14px; font-size: 15px; }
+.alert.strong { border-width: 3px; background: #d6d6d6; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #ddd; font-size: 14px; }
+th { color: #555; font-weight: 600; font-size: 13px; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr.sel td { background: #e8e8e8; font-weight: 600; }
+.input { border: 2px solid #aaa; border-radius: 6px; padding: 8px 10px; background: #fff;
+         min-height: 38px; font-size: 15px; }
+.label { font-size: 12px; color: #666; margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .04em; }
+.muted { color: #888; }
+.chip { display: inline-block; border: 2px solid #999; border-radius: 16px; padding: 5px 12px;
+        font-size: 14px; margin-right: 6px; background: #fff; }
+.chip.on { background: #444; color: #fff; border-color: #444; }
+h2 { margin: 0 0 8px; font-size: 18px; }
+.big { font-size: 26px; font-weight: 700; }
+</style></head>
+<body>
+<div class="top"><span class="burger">☰</span><span class="title">TurkeyRun · Runner Queue</span>
+<span class="device">This device: Turkey tent</span></div>
+
+<div class="page">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
+    <h2 style="font-size:22px">Waiting: 3 · oldest first</h2>
+    <span class="muted">Updates every 2 seconds · 10:41:55 AM</span>
+  </div>
+  
+  <div class="box" style="display:flex;align-items:center;gap:24px;padding:18px 24px;margin-bottom:14px;border-width:4px;border-color:#333">
+    <div style="font-size:44px;font-weight:800;line-height:1.15;flex:1">1 × 14–16 lb<br>1 × 22–24 lb</div>
+    <div style="text-align:center;min-width:170px">
+      <div class="muted" style="font-size:13px">TAKE TO</div>
+      <div style="font-size:34px;font-weight:800;border:3px solid #333;border-radius:10px;padding:4px 14px;background:#333;color:#fff">STORE</div>
+    </div>
+    <div style="min-width:150px;text-align:right"><div style="font-size:22px;font-weight:700">#991</div><div class="muted">waiting 1:00</div></div>
+    <div class="btn big" style="min-width:150px;text-align:center">Clear ✓</div>
+  </div>
+  <div class="box" style="display:flex;align-items:center;gap:24px;padding:18px 24px;margin-bottom:14px;">
+    <div style="font-size:36px;font-weight:800;line-height:1.15;flex:1">1 × 18–20 lb</div>
+    <div style="text-align:center;min-width:170px">
+      <div class="muted" style="font-size:13px">TAKE TO</div>
+      <div style="font-size:34px;font-weight:800;border:3px solid #333;border-radius:10px;padding:4px 14px;">TPT</div>
+    </div>
+    <div style="min-width:150px;text-align:right"><div style="font-size:22px;font-weight:700">#1042</div><div class="muted">waiting 0:27</div></div>
+    <div class="btn big" style="min-width:150px;text-align:center">Clear ✓</div>
+  </div>
+  <div class="box" style="display:flex;align-items:center;gap:24px;padding:18px 24px;margin-bottom:14px;">
+    <div style="font-size:36px;font-weight:800;line-height:1.15;flex:1">2 × 10–12 lb</div>
+    <div style="text-align:center;min-width:170px">
+      <div class="muted" style="font-size:13px">TAKE TO</div>
+      <div style="font-size:34px;font-weight:800;border:3px solid #333;border-radius:10px;padding:4px 14px;">TPT</div>
+    </div>
+    <div style="min-width:150px;text-align:right"><div style="font-size:22px;font-weight:700">#1107</div><div class="muted">waiting 0:05</div></div>
+    <div class="btn big" style="min-width:150px;text-align:center">Clear ✓</div>
+  </div>
+  <p class="muted" style="font-size:15px">Take the top card first. Tap <b>Clear</b> when you take the turkey: the order is marked complete and leaves the queue on every device.</p>
+</div>
+
+<div class="stamp">Wireframe: layout only, not final design</div>
+</body></html>

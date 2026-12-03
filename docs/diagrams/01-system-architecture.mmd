@@ -1,0 +1,24 @@
+flowchart TB
+    subgraph Devices["Devices: Safari, one login per device"]
+        direction LR
+        S["iPad: STORE<br/>counter"]
+        T["iPad: TPT<br/>counter"]
+        R["iPad: Turkey tent<br/>runner queue"]
+    end
+    WIFI(("Farm Wi-Fi<br/>local network only"))
+    O["Farm machine browser<br/>order entry, admin"]
+    subgraph FM["Farm machine, on site"]
+        subgraph DC["Docker container"]
+            G["Gunicorn<br/>web server"] --> DJ["Django app"]
+        end
+        DB[("SQLite file<br/>on a mounted volume")]
+        BK["Nightly backup job"]
+    end
+    USB[("Backup copy<br/>USB drive or second computer")]
+    S --> WIFI
+    T --> WIFI
+    R --> WIFI
+    WIFI --> G
+    O -->|localhost| G
+    DJ --> DB
+    DB -.-> BK -.-> USB

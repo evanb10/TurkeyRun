@@ -1,0 +1,8 @@
+flowchart TB
+    N["Night: leftovers go back to the barn"] --> Q{"Packing night?<br/>Fri / Sat / Sun"}
+    Q -->|yes| RC["Total recount of every size<br/>entered on Inventory<br/><i>on hand = count</i>"]
+    Q -->|no| M
+    RC --> M["Morning: print the pull sheet<br/><i>open orders due today or earlier, by size</i>"]
+    M --> BD["Bring that many of each size<br/>from the barn to the Turkey tent"]
+    BD --> DAY["During the day: each runner Clear<br/>completes an order<br/><i>on hand goes down automatically</i>"]
+    DAY --> N

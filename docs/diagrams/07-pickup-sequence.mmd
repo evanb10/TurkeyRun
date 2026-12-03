@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    actor Guest
+    participant C as Counter iPad (TPT)
+    participant S as Server (Django + SQLite)
+    participant T as Turkey tent iPad
+    actor Runner
+    Guest->>C: "Order 1042"
+    C->>S: search 1042
+    S-->>C: order 1042 · 1 × 18–20 lb · open · scheduled Tue
+    C->>S: Guest here for order 1042
+    Note over S: one transaction:<br/>order open? no active call?<br/>create call (waiting), log it
+    S-->>C: sent to runner
+    loop every 2 seconds
+        T->>S: any waiting calls?
+        S-->>T: queue: order 991, order 1042, …
+    end
+    Runner->>T: tap Clear on order 1042
+    T->>S: clear call
+    Note over S: one transaction:<br/>call still waiting? mark cleared,<br/>order complete, log it
+    S-->>T: cleared (card removed)
+    Runner->>Guest: brings the 18–20 lb turkey to TPT

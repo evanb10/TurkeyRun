@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Mockup: Inventory</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; background: #f2f2f2;
+       color: #222; width: 1180px; height: 820px; overflow: hidden; position: relative; }
+.top { height: 56px; background: #3a3a3a; color: #fff; display: flex; align-items: center;
+       padding: 0 18px; gap: 14px; }
+.burger { font-size: 28px; line-height: 1; }
+.title { font-size: 20px; font-weight: 600; }
+.device { margin-left: auto; border: 1px solid #aaa; border-radius: 14px; padding: 4px 12px; font-size: 14px; }
+.stamp { position: absolute; right: 12px; bottom: 10px; font-size: 12px; color: #777;
+         border: 1px dashed #aaa; padding: 3px 8px; background: #fff; }
+.page { padding: 18px; }
+.row { display: flex; gap: 18px; }
+.box { background: #fff; border: 2px solid #999; border-radius: 8px; padding: 14px 16px; }
+.btn { display: inline-block; border: 2px solid #555; border-radius: 8px; padding: 10px 16px;
+       background: #fff; font-weight: 600; font-size: 15px; }
+.btn.primary { background: #444; color: #fff; border-color: #444; }
+.btn.big { font-size: 24px; padding: 18px 30px; }
+.btn.disabled { opacity: .3; }
+.alert { border: 2px solid #444; background: #e4e4e4; border-radius: 8px; padding: 10px 14px; font-size: 15px; }
+.alert.strong { border-width: 3px; background: #d6d6d6; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #ddd; font-size: 14px; }
+th { color: #555; font-weight: 600; font-size: 13px; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr.sel td { background: #e8e8e8; font-weight: 600; }
+.input { border: 2px solid #aaa; border-radius: 6px; padding: 8px 10px; background: #fff;
+         min-height: 38px; font-size: 15px; }
+.label { font-size: 12px; color: #666; margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .04em; }
+.muted { color: #888; }
+.chip { display: inline-block; border: 2px solid #999; border-radius: 16px; padding: 5px 12px;
+        font-size: 14px; margin-right: 6px; background: #fff; }
+.chip.on { background: #444; color: #fff; border-color: #444; }
+h2 { margin: 0 0 8px; font-size: 18px; }
+.big { font-size: 26px; font-weight: 700; }
+td, th { padding: 4px 8px; }</style></head>
+<body>
+<div class="top"><span class="burger">☰</span><span class="title">TurkeyRun · Inventory</span>
+<span class="device">This device: Office</span></div>
+
+<div class="page row" style="align-items:flex-start">
+  <div class="box" style="flex:1.45;padding:12px 14px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Stock by size</h2><span class="btn">Enter recount</span></div>
+    <div class="muted" style="font-size:13px;margin-bottom:4px">Last count: Sun Nov 21, 9:40 PM (total recount) · as of Mon 10:45 AM</div>
+    <table style="font-size:13px">
+      <tr><th>Size (lb)</th><th class="n">Last count</th><th class="n">Completed since</th><th class="n">On hand</th><th class="n">Owed to open orders</th><th class="n">Free</th></tr>
+      <tr><td>8–10</td><td class='n'>60</td><td class='n'>11</td><td class='n'>49</td><td class='n'>46</td><td class='n'><b>3</b></td></tr><tr><td>10–12</td><td class='n'>150</td><td class='n'>27</td><td class='n'>123</td><td class='n'>120</td><td class='n'><b>3</b></td></tr><tr><td>12–14</td><td class='n'>320</td><td class='n'>58</td><td class='n'>262</td><td class='n'>260</td><td class='n'><b>2</b></td></tr><tr><td>14–16</td><td class='n'>480</td><td class='n'>86</td><td class='n'>394</td><td class='n'>392</td><td class='n'><b>2</b></td></tr><tr><td>16–18</td><td class='n'>520</td><td class='n'>94</td><td class='n'>426</td><td class='n'>422</td><td class='n'><b>4</b></td></tr><tr><td>18–20</td><td class='n'>470</td><td class='n'>85</td><td class='n'>385</td><td class='n'>379</td><td class='n'><b>6</b></td></tr><tr><td>20–22</td><td class='n'>380</td><td class='n'>68</td><td class='n'>312</td><td class='n'>311</td><td class='n'><b>1</b></td></tr><tr><td>22–24</td><td class='n'>260</td><td class='n'>47</td><td class='n'>213</td><td class='n'>213</td><td class='n'><b>0</b></td></tr><tr><td>24–26</td><td class='n'>160</td><td class='n'>29</td><td class='n'>131</td><td class='n'>128</td><td class='n'><b>3</b></td></tr><tr><td>26–28</td><td class='n'>90</td><td class='n'>16</td><td class='n'>74</td><td class='n'>72</td><td class='n'><b>2</b></td></tr><tr><td>28–30</td><td class='n'>40</td><td class='n'>7</td><td class='n'>33</td><td class='n'>32</td><td class='n'><b>1</b></td></tr><tr><th>Total</th><th class='n'>2930</th><th class='n'>528</th><th class='n'>2402</th><th class='n'>2375</th><th class='n'>27</th></tr>
+    </table>
+  </div>
+  <div class="box" style="flex:1;padding:12px 14px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Pull sheet</h2><span class="btn">Print</span></div>
+    <div class="muted" style="font-size:13px;margin-bottom:4px">For <b>Mon Nov 22</b> ▾ · barn → Turkey tent</div>
+    <table style="font-size:13px">
+      <tr><th>Size (lb)</th><th class="n">Due Mon</th><th class="n">Missed earlier</th><th class="n">Bring down</th></tr>
+      <tr><td>8–10</td><td class='n'>14</td><td class='n'>1</td><td class='n'><b>15</b></td></tr><tr><td>10–12</td><td class='n'>36</td><td class='n'>2</td><td class='n'><b>38</b></td></tr><tr><td>12–14</td><td class='n'>78</td><td class='n'>5</td><td class='n'><b>83</b></td></tr><tr><td>14–16</td><td class='n'>118</td><td class='n'>8</td><td class='n'><b>126</b></td></tr><tr><td>16–18</td><td class='n'>127</td><td class='n'>8</td><td class='n'><b>135</b></td></tr><tr><td>18–20</td><td class='n'>114</td><td class='n'>8</td><td class='n'><b>122</b></td></tr><tr><td>20–22</td><td class='n'>93</td><td class='n'>6</td><td class='n'><b>99</b></td></tr><tr><td>22–24</td><td class='n'>64</td><td class='n'>4</td><td class='n'><b>68</b></td></tr><tr><td>24–26</td><td class='n'>38</td><td class='n'>3</td><td class='n'><b>41</b></td></tr><tr><td>26–28</td><td class='n'>22</td><td class='n'>1</td><td class='n'><b>23</b></td></tr><tr><td>28–30</td><td class='n'>10</td><td class='n'>1</td><td class='n'><b>11</b></td></tr><tr><th>Total</th><th class='n'>714</th><th class='n'>47</th><th class='n'>761</th></tr>
+    </table>
+  </div>
+</div>
+
+<div class="stamp">Wireframe: layout only, not final design</div>
+</body></html>

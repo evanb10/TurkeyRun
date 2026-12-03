@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Mockup: Orders</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; background: #f2f2f2;
+       color: #222; width: 1180px; height: 820px; overflow: hidden; position: relative; }
+.top { height: 56px; background: #3a3a3a; color: #fff; display: flex; align-items: center;
+       padding: 0 18px; gap: 14px; }
+.burger { font-size: 28px; line-height: 1; }
+.title { font-size: 20px; font-weight: 600; }
+.device { margin-left: auto; border: 1px solid #aaa; border-radius: 14px; padding: 4px 12px; font-size: 14px; }
+.stamp { position: absolute; right: 12px; bottom: 10px; font-size: 12px; color: #777;
+         border: 1px dashed #aaa; padding: 3px 8px; background: #fff; }
+.page { padding: 18px; }
+.row { display: flex; gap: 18px; }
+.box { background: #fff; border: 2px solid #999; border-radius: 8px; padding: 14px 16px; }
+.btn { display: inline-block; border: 2px solid #555; border-radius: 8px; padding: 10px 16px;
+       background: #fff; font-weight: 600; font-size: 15px; }
+.btn.primary { background: #444; color: #fff; border-color: #444; }
+.btn.big { font-size: 24px; padding: 18px 30px; }
+.btn.disabled { opacity: .3; }
+.alert { border: 2px solid #444; background: #e4e4e4; border-radius: 8px; padding: 10px 14px; font-size: 15px; }
+.alert.strong { border-width: 3px; background: #d6d6d6; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #ddd; font-size: 14px; }
+th { color: #555; font-weight: 600; font-size: 13px; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr.sel td { background: #e8e8e8; font-weight: 600; }
+.input { border: 2px solid #aaa; border-radius: 6px; padding: 8px 10px; background: #fff;
+         min-height: 38px; font-size: 15px; }
+.label { font-size: 12px; color: #666; margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .04em; }
+.muted { color: #888; }
+.chip { display: inline-block; border: 2px solid #999; border-radius: 16px; padding: 5px 12px;
+        font-size: 14px; margin-right: 6px; background: #fff; }
+.chip.on { background: #444; color: #fff; border-color: #444; }
+h2 { margin: 0 0 8px; font-size: 18px; }
+.big { font-size: 26px; font-weight: 700; }
+</style></head>
+<body>
+<div class="top"><span class="burger">☰</span><span class="title">TurkeyRun · Orders</span>
+<span class="device">This device: TPT</span></div>
+
+<div class="page row">
+  <div class="box" style="flex:1.1">
+    <div class="input" style="font-size:18px">🔍 877</div>
+    <div style="margin:10px 0"><span class="chip on">All days</span><span class="chip">Today</span><span class="chip on">Any status</span><span class="chip">Open</span><span class="chip">Complete</span><span class="chip">Cancelled</span></div>
+    <table>
+      <tr><th>#</th><th>Name</th><th>Phone</th><th>Turkeys</th><th>Day</th><th>Status</th></tr>
+      <tr class="sel"><td>877</td><td>Jordan Ellis</td><td>555-0131</td><td>1 × 16–18</td><td>Mon</td><td>Complete</td></tr>
+    </table>
+  </div>
+  <div class="box" style="flex:1">
+    <div class="big">#877 · Jordan Ellis</div>
+    <div class="muted">555-0131 · came in by email</div>
+    <div class="alert strong" style="margin:14px 0">✋ <b>Can't send to runner.</b> This order was <b>completed at 10:31 AM</b>.
+      Guest here was pressed at <b>STORE</b>, and the Turkey tent cleared it.</div>
+    <div class="label">Turkeys</div>
+    <div style="font-size:22px;font-weight:600">1 × 16–18 lb</div>
+    <div class="label">Status</div><div style="font-size:18px">Complete</div>
+    <div style="margin-top:26px"><span class="btn primary big disabled">Guest here → send to runner</span></div>
+    <div style="margin-top:16px"><span class="btn">See history</span> <span class="btn">Reopen (mistake)</span></div>
+  </div>
+</div>
+
+<div class="stamp">Wireframe: layout only, not final design</div>
+</body></html>

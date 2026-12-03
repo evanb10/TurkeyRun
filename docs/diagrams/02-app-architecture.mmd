@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph Browser["Browser on each device"]
+        P["Server-built HTML pages<br/>+ htmx for live updates"]
+    end
+    subgraph Django["Django project: turkeyrun"]
+        MW["Device middleware<br/>which place is this device?"]
+        V["Views: one per menu page<br/>New Order · Orders · Runner Queue · Inventory · History"]
+        SV["services.py<br/>every business rule, each one database transaction"]
+        subgraph Apps["Models"]
+            ORD["orders app<br/>Customer · Item · Season · Order · OrderLine<br/>RunnerCall · HistoryEvent"]
+            INV["inventory app<br/>StockCount + stock maths"]
+        end
+        ADM["Django admin<br/>sizes, device accounts, season"]
+    end
+    DB[("SQLite<br/>WAL mode")]
+    P -->|"HTTP: page loads, button taps, polling"| MW --> V --> SV --> Apps
+    V -->|"HTML or HTML fragments"| P
+    ADM --> Apps
+    Apps --> DB

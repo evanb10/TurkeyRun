@@ -1,0 +1,66 @@
+erDiagram
+    CUSTOMER |o--o{ ORDER_H : places
+    SEASON ||--o{ ORDER_H : "numbers within"
+    ORDER_H ||--|{ ORDER_D : contains
+    ITEM ||--o{ ORDER_D : "ordered as"
+    ORDER_H ||--o{ RUNNER_CALL : "called as"
+    ITEM ||--o{ STOCK_COUNT : "counted as"
+    ORDER_H |o--o{ HISTORY_EVENT : "logged in"
+    DEVICE_USER ||--o{ HISTORY_EVENT : "done on"
+
+    CUSTOMER {
+        int id PK
+        string first_name
+        string last_name
+        string phone
+    }
+    SEASON {
+        int year PK
+        date first_pickup_day
+        date last_pickup_day
+    }
+    ORDER_H {
+        int id PK
+        int season_year FK
+        int order_number "1, 2, 3 per season"
+        int customer_id FK
+        date pickup_date
+        string status "open, complete, cancelled"
+        datetime completed_at
+    }
+    ORDER_D {
+        int id PK
+        int order_id FK
+        int item_id FK
+        int quantity
+    }
+    ITEM {
+        int id PK
+        string description
+        decimal min_weight_lb
+        decimal max_weight_lb
+    }
+    RUNNER_CALL {
+        int id PK
+        int order_id FK
+        string counter "store, tpt"
+        string status "waiting, cleared, withdrawn"
+        datetime called_at
+    }
+    STOCK_COUNT {
+        int id PK
+        int item_id FK
+        int quantity
+        datetime counted_at
+    }
+    HISTORY_EVENT {
+        int id PK
+        int order_id FK
+        string action
+        string place
+        datetime at
+    }
+    DEVICE_USER {
+        int id PK
+        string username "store, tpt, tent, office"
+    }

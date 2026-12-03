@@ -1,0 +1,6 @@
+flowchart TB
+    B1(["Guest without an order"]) --> B2["Check free for the size they want<br/>Inventory page or the order form"]
+    B2 --> B3{"Free > 0?"}
+    B3 -->|yes| B4["New Order<br/>came in by: walk-up · pickup day: today<br/>name optional"]
+    B4 --> B5["Guest here, then the normal runner flow"]
+    B3 -->|no| B6(["Sorry, none spare"])

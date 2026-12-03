@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Mockup: History</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; background: #f2f2f2;
+       color: #222; width: 1180px; height: 820px; overflow: hidden; position: relative; }
+.top { height: 56px; background: #3a3a3a; color: #fff; display: flex; align-items: center;
+       padding: 0 18px; gap: 14px; }
+.burger { font-size: 28px; line-height: 1; }
+.title { font-size: 20px; font-weight: 600; }
+.device { margin-left: auto; border: 1px solid #aaa; border-radius: 14px; padding: 4px 12px; font-size: 14px; }
+.stamp { position: absolute; right: 12px; bottom: 10px; font-size: 12px; color: #777;
+         border: 1px dashed #aaa; padding: 3px 8px; background: #fff; }
+.page { padding: 18px; }
+.row { display: flex; gap: 18px; }
+.box { background: #fff; border: 2px solid #999; border-radius: 8px; padding: 14px 16px; }
+.btn { display: inline-block; border: 2px solid #555; border-radius: 8px; padding: 10px 16px;
+       background: #fff; font-weight: 600; font-size: 15px; }
+.btn.primary { background: #444; color: #fff; border-color: #444; }
+.btn.big { font-size: 24px; padding: 18px 30px; }
+.btn.disabled { opacity: .3; }
+.alert { border: 2px solid #444; background: #e4e4e4; border-radius: 8px; padding: 10px 14px; font-size: 15px; }
+.alert.strong { border-width: 3px; background: #d6d6d6; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #ddd; font-size: 14px; }
+th { color: #555; font-weight: 600; font-size: 13px; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr.sel td { background: #e8e8e8; font-weight: 600; }
+.input { border: 2px solid #aaa; border-radius: 6px; padding: 8px 10px; background: #fff;
+         min-height: 38px; font-size: 15px; }
+.label { font-size: 12px; color: #666; margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .04em; }
+.muted { color: #888; }
+.chip { display: inline-block; border: 2px solid #999; border-radius: 16px; padding: 5px 12px;
+        font-size: 14px; margin-right: 6px; background: #fff; }
+.chip.on { background: #444; color: #fff; border-color: #444; }
+h2 { margin: 0 0 8px; font-size: 18px; }
+.big { font-size: 26px; font-weight: 700; }
+</style></head>
+<body>
+<div class="top"><span class="burger">☰</span><span class="title">TurkeyRun · History</span>
+<span class="device">This device: TPT</span></div>
+
+<div class="page">
+  <div class="box">
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">
+      <div class="input" style="width:200px">Order # —</div>
+      <span class="chip on">Today</span><span class="chip">All days</span>
+      <span class="chip on">All places</span><span class="chip">Store</span><span class="chip">TPT</span><span class="chip">Turkey tent</span>
+      <span class="chip">All actions ▾</span>
+    </div>
+    <table>
+      <tr><th>Time (Mon Nov 22)</th><th>Order</th><th>What happened</th><th>Details</th><th>Where</th></tr>
+      <tr><td>10:43:02</td><td><b>#1107</b></td><td>Cleared by runner → complete</td><td>2 × 10–12 lb → TPT</td><td>Turkey tent</td></tr><tr><td>10:42:31</td><td><b>#1042</b></td><td>Cleared by runner → complete</td><td>1 × 18–20 lb → TPT</td><td>Turkey tent</td></tr><tr><td>10:42:05</td><td><b>#991</b></td><td>Cleared by runner → complete</td><td>1 × 14–16, 1 × 22–24 → STORE</td><td>Turkey tent</td></tr><tr><td>10:41:50</td><td><b>#1107</b></td><td>Guest here</td><td>Sent to runner</td><td>TPT</td></tr><tr><td>10:41:28</td><td><b>#1042</b></td><td>Guest here</td><td>Sent to runner · scheduled Tue, came Mon</td><td>TPT</td></tr><tr><td>10:40:55</td><td><b>#991</b></td><td>Guest here</td><td>Sent to runner</td><td>Store</td></tr><tr><td>10:39:12</td><td><b>#877</b></td><td>Guest here REFUSED</td><td>Already completed at 10:31</td><td>TPT</td></tr><tr><td>10:31:40</td><td><b>#877</b></td><td>Cleared by runner → complete</td><td>1 × 16–18 lb → STORE</td><td>Turkey tent</td></tr><tr><td>10:30:02</td><td><b>#877</b></td><td>Guest here</td><td>Sent to runner</td><td>Store</td></tr><tr><td>10:25:17</td><td><b>#1107</b></td><td>Size changed</td><td>2 × 12–14 → 2 × 10–12</td><td>TPT</td></tr><tr><td>10:12:44</td><td><b>#1158</b></td><td>Order created (walk-up)</td><td>1 × 18–20 lb</td><td>Store</td></tr><tr><td>9:58:03</td><td><b>#1157</b></td><td>Order created</td><td>1 × 20–22 lb · pickup Wed</td><td>Office</td></tr>
+    </table>
+    <p class="muted" style="font-size:14px;margin-bottom:0">Newest first. Tap an order number to see its full history.</p>
+  </div>
+</div>
+
+<div class="stamp">Wireframe: layout only, not final design</div>
+</body></html>

@@ -1,0 +1,20 @@
+flowchart TB
+    G(["Guest arrives at STORE or TPT"]) --> LK["Find the order<br/>number · name · phone"]
+    LK --> F{"Found?"}
+    F -->|no| WU{"Wants to buy anyway?"}
+    WU -->|yes| WALK["Walk-up: check free,<br/>create order, then continue"]
+    WU -->|no| END0(["Help them / check spelling"])
+    WALK --> HERE
+    F -->|yes| WD{"Scheduled for<br/>another day?"}
+    WD -->|yes| FLAG["Show a note, serve anyway"]
+    WD -->|no| SZ
+    FLAG --> SZ{"Wants a different size?"}
+    SZ -->|yes| CHG["Change size<br/>only sizes with enough free"]
+    SZ -->|no| HERE
+    CHG --> HERE["Tap <b>Guest here</b>"]
+    HERE --> CHK{"Server check, one step:<br/>order open and not already called?"}
+    CHK -->|no| REF(["Refused: show where, when and who<br/>logged in History"])
+    CHK -->|yes| Q["Call joins the Runner Queue<br/>on the Turkey tent iPad"]
+    Q --> RUN["Runner takes the top card<br/>and taps <b>Clear</b>"]
+    RUN --> DONE["Order complete, stock goes down,<br/>card leaves every screen"]
+    DONE --> BRING(["Runner brings the turkey<br/>to the counter that called"])

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Mockup: Orders</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; background: #f2f2f2;
+       color: #222; width: 1180px; height: 820px; overflow: hidden; position: relative; }
+.top { height: 56px; background: #3a3a3a; color: #fff; display: flex; align-items: center;
+       padding: 0 18px; gap: 14px; }
+.burger { font-size: 28px; line-height: 1; }
+.title { font-size: 20px; font-weight: 600; }
+.device { margin-left: auto; border: 1px solid #aaa; border-radius: 14px; padding: 4px 12px; font-size: 14px; }
+.stamp { position: absolute; right: 12px; bottom: 10px; font-size: 12px; color: #777;
+         border: 1px dashed #aaa; padding: 3px 8px; background: #fff; }
+.page { padding: 18px; }
+.row { display: flex; gap: 18px; }
+.box { background: #fff; border: 2px solid #999; border-radius: 8px; padding: 14px 16px; }
+.btn { display: inline-block; border: 2px solid #555; border-radius: 8px; padding: 10px 16px;
+       background: #fff; font-weight: 600; font-size: 15px; }
+.btn.primary { background: #444; color: #fff; border-color: #444; }
+.btn.big { font-size: 24px; padding: 18px 30px; }
+.btn.disabled { opacity: .3; }
+.alert { border: 2px solid #444; background: #e4e4e4; border-radius: 8px; padding: 10px 14px; font-size: 15px; }
+.alert.strong { border-width: 3px; background: #d6d6d6; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #ddd; font-size: 14px; }
+th { color: #555; font-weight: 600; font-size: 13px; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr.sel td { background: #e8e8e8; font-weight: 600; }
+.input { border: 2px solid #aaa; border-radius: 6px; padding: 8px 10px; background: #fff;
+         min-height: 38px; font-size: 15px; }
+.label { font-size: 12px; color: #666; margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .04em; }
+.muted { color: #888; }
+.chip { display: inline-block; border: 2px solid #999; border-radius: 16px; padding: 5px 12px;
+        font-size: 14px; margin-right: 6px; background: #fff; }
+.chip.on { background: #444; color: #fff; border-color: #444; }
+h2 { margin: 0 0 8px; font-size: 18px; }
+.big { font-size: 26px; font-weight: 700; }
+td { padding: 5px 8px; font-size: 15px; }</style></head>
+<body>
+<div class="top"><span class="burger">☰</span><span class="title">TurkeyRun · Orders</span>
+<span class="device">This device: TPT</span></div>
+
+<div style="position:absolute;inset:56px 0 0 0;background:rgba(0,0,0,.35)"></div>
+<div class="box" style="position:absolute;top:80px;left:300px;width:580px;border-width:3px">
+  <h2>Change size: #1107 · Lee Brooks</h2>
+  <div class="muted" style="margin-bottom:6px">Now: <b>2 × 12–14 lb</b>. Pick the new size for both turkeys.</div>
+  <table><tr style=''><td>○</td><td>8–10 lb</td><td>3 free</td></tr><tr style='font-weight:700;background:#e8e8e8'><td>◉</td><td>10–12 lb</td><td>5 free</td></tr><tr style='font-weight:700;background:#e8e8e8'><td></td><td>12–14 lb</td><td>current size</td></tr><tr style=''><td>○</td><td>14–16 lb</td><td>2 free</td></tr><tr style=''><td>○</td><td>16–18 lb</td><td>4 free</td></tr><tr style=''><td>○</td><td>18–20 lb</td><td>6 free</td></tr><tr style='color:#aaa'><td>○</td><td>20–22 lb</td><td>1 free · not enough for 2</td></tr><tr style='color:#aaa'><td>○</td><td>22–24 lb</td><td>0 free · not enough for 2</td></tr><tr style=''><td>○</td><td>24–26 lb</td><td>3 free</td></tr><tr style=''><td>○</td><td>26–28 lb</td><td>2 free</td></tr><tr style='color:#aaa'><td>○</td><td>28–30 lb</td><td>1 free · not enough for 2</td></tr></table>
+  <div class="alert" style="margin-top:10px;font-size:14px">The free numbers already allow for every open order. Sizes without enough free turkeys can't be picked.</div>
+  <div style="margin-top:12px;text-align:right"><span class="btn">Back</span> <span class="btn primary">Save change (logged)</span></div>
+</div>
+
+<div class="stamp">Wireframe: layout only, not final design</div>
+</body></html>

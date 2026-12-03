@@ -1,0 +1,6 @@
+flowchart TB
+    A1(["Guest asks for another size"]) --> A2["Open the order, tap <b>Change size</b>"]
+    A2 --> A3["App lists every size with its free count"]
+    A3 --> A4{"Enough free<br/>in the new size?"}
+    A4 -->|yes| A5["Save · logged in History<br/>old size: free goes up<br/>new size: free goes down"]
+    A4 -->|no| A6(["Offer the nearest size<br/>that has some free"])

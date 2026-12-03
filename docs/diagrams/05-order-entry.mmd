@@ -1,0 +1,15 @@
+flowchart TB
+    IN(["Order comes in<br/>phone · in person · Messenger · email"]) --> NO["Open <b>New Order</b>"]
+    NO --> PH["Type the phone number"]
+    PH --> EX{"Customer already<br/>on file?"}
+    EX -->|yes| USE["Use existing customer"]
+    EX -->|no| NEW["Type first + last name"]
+    USE --> TK
+    NEW --> TK["Add turkeys: size + quantity<br/>one line per size"]
+    TK --> CNT{"Counts entered yet?"}
+    CNT -->|yes| FREE["Form shows free per size<br/>warns if not enough"]
+    CNT -->|no| DAYP
+    FREE --> DAYP["Pick pickup day: Sun to Wed<br/>and how it came in"]
+    DAYP --> SAVE["Save"]
+    SAVE --> NUM["App gives the next order number<br/>1, 2, 3, … and logs it in History"]
+    NUM --> TELL(["Tell the guest their order number"])
