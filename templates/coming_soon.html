@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <h1>{{ title }}</h1>
+  <p>This page arrives in <strong>build step {{ step }}</strong> of the proof of concept.</p>
+  <p class="muted">The skeleton is working: you're logged in as <strong>{{ user.get_username }}</strong>, and this device is set to <strong>{{ device_place.label }}</strong>.</p>
+</section>
+{% endblock %}

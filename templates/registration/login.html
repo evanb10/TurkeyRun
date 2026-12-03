@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card narrow">
+  <h1>Log in</h1>
+  <p class="muted">Use this device's login: <strong>store</strong>, <strong>tpt</strong>, <strong>tent</strong> or <strong>office</strong>.</p>
+  {% if form.errors %}
+    <p class="alert" role="alert">That username and password didn't match. Try again.</p>
+  {% endif %}
+  <form method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+    <label for="id_username">Username</label>
+    <input type="text" name="username" id="id_username" autocomplete="username" autocapitalize="none" required autofocus value="{{ form.username.value|default:'' }}">
+    <label for="id_password">Password</label>
+    <input type="password" name="password" id="id_password" autocomplete="current-password" required>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="primary big">Log in</button>
+  </form>
+</section>
+{% endblock %}

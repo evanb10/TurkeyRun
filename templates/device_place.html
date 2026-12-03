@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card narrow">
+  <h1>Where is this device?</h1>
+  <p class="muted">Pick once. This iPad remembers it, even after logging out, and every action on it is recorded with this place.</p>
+  <form method="post" action="{% url 'device_place' %}" class="place-choices">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% for value, label in places %}
+      <button type="submit" name="place" value="{{ value }}"
+              class="place{% if value == current %} current{% elif not current and value == suggested %} suggested{% endif %}">
+        {{ label }}
+        {% if value == current %}<small>current</small>{% elif not current and value == suggested %}<small>suggested for this login</small>{% endif %}
+      </button>
+    {% endfor %}
+  </form>
+</section>
+{% endblock %}

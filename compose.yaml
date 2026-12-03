@@ -1,0 +1,21 @@
+# Start:   docker compose up -d --build
+# Logins:  docker compose exec web python manage.py create_device_accounts
+# Logs:    docker compose logs -f web
+services:
+  web:
+    build: .
+    image: turkeyrun:latest
+    restart: unless-stopped
+    ports:
+      - "${TURKEYRUN_PORT:-8000}:8000"
+    environment:
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      TURKEYRUN_TIME_ZONE: ${TURKEYRUN_TIME_ZONE:-UTC}
+      DJANGO_DEBUG: "false"
+    volumes:
+      # A named volume, not a host folder: SQLite's WAL mode needs a normal
+      # Linux filesystem, which host-folder mounts on Windows and macOS are not.
+      - turkeyrun-data:/data
+
+volumes:
+  turkeyrun-data:

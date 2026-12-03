@@ -1,0 +1,51 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}TurkeyRun</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'vendor/htmx-2.0.11.min.js' %}" defer></script>
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <header class="topbar">
+    {% if user.is_authenticated %}
+      <details class="menu">
+        <summary aria-label="Menu">☰</summary>
+        <nav class="drawer">
+          {% with page=request.resolver_match.url_name %}
+            <p class="drawer-label">Pages</p>
+            <a href="{% url 'order_new' %}" {% if page == 'order_new' %}aria-current="page"{% endif %}>New Order</a>
+            <a href="{% url 'orders' %}" {% if page == 'orders' %}aria-current="page"{% endif %}>Orders</a>
+            <a href="{% url 'runner_queue' %}" {% if page == 'runner_queue' %}aria-current="page"{% endif %}>Runner Queue</a>
+            <a href="{% url 'inventory' %}" {% if page == 'inventory' %}aria-current="page"{% endif %}>Inventory</a>
+            <a href="{% url 'history' %}" {% if page == 'history' %}aria-current="page"{% endif %}>History</a>
+          {% endwith %}
+          <p class="drawer-label">Later (not in the POC)</p>
+          <span class="later">Wholesale orders</span>
+          <span class="later">Analytics</span>
+          {% if user.is_staff %}
+            <p class="drawer-label">Office</p>
+            <a href="{% url 'admin:index' %}">Admin (sizes, seasons, logins)</a>
+          {% endif %}
+          <div class="drawer-footer">
+            <div>This device: <strong>{{ device_place.label|default:"not set" }}</strong> · <a href="{% url 'device_place' %}">change</a></div>
+            <form method="post" action="{% url 'logout' %}">
+              {% csrf_token %}
+              Logged in as <strong>{{ user.get_username }}</strong> · <button type="submit" class="link">Log out</button>
+            </form>
+          </div>
+        </nav>
+      </details>
+    {% endif %}
+    <span class="brand">TurkeyRun</span>
+    {% if title %}<span class="page-title">· {{ title }}</span>{% endif %}
+    {% if device_place %}
+      <a class="device-badge" href="{% url 'device_place' %}">This device: {{ device_place.label }}</a>
+    {% endif %}
+  </header>
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

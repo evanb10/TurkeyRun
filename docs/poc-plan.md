@@ -69,31 +69,42 @@ Key decisions:
 
 ### 3.3 Code layout
 
+Files marked *(step N)* come in that build step. Everything else exists now.
+
 ```
 TurkeyRun/
-├── compose.yaml            # one service: web. The database folder is mounted as a volume
+├── compose.yaml            # one service: web. The database is in the turkeyrun-data volume
 ├── Dockerfile
-├── requirements.txt        # Django, gunicorn
+├── docker-entrypoint.sh    # applies database migrations, then starts Gunicorn
+├── .env.example            # farm settings: the machine's address, time zone, port
+├── requirements.txt        # Django, gunicorn, whitenoise (serves the CSS and htmx)
 ├── manage.py
 ├── turkeyrun/              # project settings and URLs
+│   ├── devices.py          # device place: Store / TPT / Turkey tent / Office, kept in a signed cookie
+│   ├── views.py            # home, device-place picker, health check, placeholder pages
+│   └── tests.py
 ├── orders/                 # the New Order, Orders, Runner Queue and History pages
-│   ├── models.py           # Customer, Item, Season, Order, OrderLine, RunnerCall, HistoryEvent
-│   ├── services.py         # create_order, change_size, guest_here, clear_call,
+│   ├── models.py           # Item, Season. (steps 2–5) Customer, Order, OrderLine,
+│   │                       # RunnerCall, HistoryEvent
+│   ├── migrations/0002_seed_sizes_and_2027_season.py  # the 11 turkey sizes and the 2027 season
+│   ├── admin.py            # sizes and seasons in Django admin (office login)
+│   ├── services.py         # (steps 2–5) create_order, change_size, guest_here, clear_call,
 │   │                       # withdraw_call, cancel_order, reopen_order
-│   ├── views.py, urls.py
-│   ├── templates/orders/
-│   ├── fixtures/sizes.json # the 11 turkey sizes
-│   ├── management/commands/make_fake_orders.py
+│   ├── views.py, urls.py   # (step 2)
+│   ├── templates/orders/   # (step 2)
+│   ├── management/commands/
+│   │   ├── create_device_accounts.py  # the store, tpt, tent and office logins
+│   │   └── make_fake_orders.py        # (step 6)
 │   └── tests/
-├── inventory/              # the Inventory page
+├── inventory/              # (step 4) the Inventory page
 │   ├── models.py           # StockCount
 │   ├── services.py         # record_recount, stock_by_size, pull_sheet
 │   ├── views.py, urls.py
 │   ├── templates/inventory/
 │   └── tests/
-├── templates/base.html     # top bar, hamburger menu, device badge
-├── static/htmx.min.js
-├── scripts/backup.sh
+├── templates/              # base.html (top bar, ☰ menu, device badge), login, device picker
+├── static/                 # css/app.css, vendor/htmx-2.0.11.min.js
+├── scripts/backup.sh       # (step 6)
 └── docs/                   # this plan, requirements, data model, diagrams, mockups
 ```
 
