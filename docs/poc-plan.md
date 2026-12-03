@@ -296,4 +296,4 @@ Each step ends with something that can be tried on a real iPad.
 
 ## 12. Open questions
 
-None for the POC. Before wholesale orders are added, we'll need to know how they differ from retail orders.
+None for the POC. Wholesale (a business orders for its employees, and each employee picks up their own turkey) is described for later in the requirements, section 7.

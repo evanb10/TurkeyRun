@@ -72,7 +72,7 @@ Starting data: 11 turkey sizes, 8–10 lb up to 28–30 lb. No price column: the
 | updated_at | timestamp | |
 
 Orders are always picked up whole, so status is kept per order, not per line.
-Wholesale (`order_type`) is left out of the POC and can be added as a column later.
+Wholesale is left out of the POC (see "After the POC" below).
 
 ### order_d (one row per item on an order) [OrderLine]
 | Column | Type | Notes |
@@ -147,5 +147,5 @@ on hand is 1 too low until the next recount. This is rare, and History shows it.
   the tent) need a record of every move: morning transfer, extra trips and
   returns to the barn. That would be a `stock_movement` table with `from_place`
   / `to_place`, drafted in v0.3 of this document.
-- **Wholesale:** an `order_type` column on order_h.
+- **Wholesale:** a business orders many turkeys, and each employee picks up one on their own. That breaks "picked up whole", so the likely design is a `wholesale_account` (the business) linked to one order per employee, each with its own number and pickup status. The counter → runner → clear flow then stays the same.
 - **Call-back list** (optional): a small table with name, phone, size wanted, date asked, and whether they were called back.

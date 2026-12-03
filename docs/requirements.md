@@ -143,6 +143,19 @@ There may be sizes outside this range one day, but the plan only covers 8 to 30 
 | S3 | **Call-back list** (optional, for later): note who asked about which size while orders are paused, so the farm can call them back once the counts are in. | No |
 | S4 | **Slow radiating glow** (and maybe a sound) for new calls on the Runner Queue. | After POC |
 
+### Later: wholesale orders (not in the POC)
+A business, usually, orders many turkeys for its employees, and **each employee
+picks up a turkey on their own**. So a wholesale order isn't picked up whole:
+it's collected one turkey at a time, by different people, possibly on
+different days and at either counter.
+
+A likely design for later is to give each employee's turkey its own small pickup
+entry, linked to the business's order, so the counter → runner → clear flow
+stays exactly the same. Questions for when it's built:
+- Does the business send a list of employee names, and the size for each?
+- What do employees give at the counter: their own name, the business name, or a number?
+- Do they have a pickup day, or can they come any day?
+
 ### Not planned
 - Prices and payments.
 - Connecting to Messenger or email. Orders are still typed in by hand.
@@ -185,7 +198,8 @@ Details are in [poc-plan.md](poc-plan.md), section 3.
 | Screen alert | Slow radiating glow, after the POC |
 | History | A page under the ☰ menu that counter staff can look back through. Records where, not who (one login per device) |
 | Call-back list | An optional feature for later, not in the POC |
+| Wholesale | Later. A business orders for its employees, and each employee picks up their own turkey |
 
 ## 11. Open questions
 
-1. **Wholesale (later):** how are wholesale orders different?
+None right now. Wholesale has a few questions for later (section 7).
