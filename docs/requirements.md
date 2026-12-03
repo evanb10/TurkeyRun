@@ -41,7 +41,7 @@ Guests can pick up at **either** counter.
 ### Taking orders
 - Orders come in by phone, in person, Facebook Messenger and email.
 - Store staff write every order by hand in the store binder. A duplicate binder is kept at the TPT.
-- Every order is given a pickup day and an order number. Numbers count up from 1.
+- Every order is given a pickup day and an order number. Numbers count up from 1 and start again each season.
 - **Orders stop around the start of packing.** It's too soon to know which
   sizes will be available, so people are told to call back a few days later.
 
@@ -130,7 +130,7 @@ There may be sizes outside this range one day, but the plan only covers 8 to 30 
 | M10 | **Morning pull sheet:** open orders for today or earlier, by size. Printable. | Yes |
 | M11 | **End-of-day check:** how many of each size should be left in the tent, compared with what staff carry back. | After POC |
 | M12 | **Paper backup:** printable list of today's and all open orders. | Basic: print from the Orders page |
-| M13 | **History page:** every action (create, edit, size change, Guest here, refusal, withdraw, clear, reopen, cancel, recount) with time and place, which counter staff can look back through. | Yes |
+| M13 | **History page:** every action (create, edit, size change, Guest here, refusal, withdraw, clear, reopen, cancel, recount) with time and **place**, which counter staff can look back through. Where is enough; who is not needed. | Yes |
 | M14 | **Each device knows where it is** (Store / TPT / Turkey tent / Office). | Yes |
 | M15 | **Login required.** | Yes (one login per device) |
 | M16 | **Nightly database backup** to a second device. | Yes (simple script) |
@@ -140,7 +140,7 @@ There may be sizes outside this range one day, but the plan only covers 8 to 30 
 |---|---|---|
 | S1 | **Returning customers:** typing the phone number finds them. | Yes |
 | S2 | **Low-stock warning** in the Turkey tent. | After POC (needs barn vs. tent counts) |
-| S3 | **Call-back list** for people who ask while orders are paused (see question 1). | Waiting on your answer |
+| S3 | **Call-back list** (optional, for later): note who asked about which size while orders are paused, so the farm can call them back once the counts are in. | No |
 | S4 | **Slow radiating glow** (and maybe a sound) for new calls on the Runner Queue. | After POC |
 
 ### Not planned
@@ -177,18 +177,15 @@ Details are in [poc-plan.md](poc-plan.md), section 3.
 | Sunday pickups | Few. Served from what was packed Fri and Sat |
 | Size changes before the counts | Not needed: people are asked to call back |
 | Picking up in parts | No, orders are picked up whole |
-| Order numbers | Count up from 1 |
+| Order numbers | Count up from 1 and start again each season. Number + season is unique |
 | Sizes | 8–30 lb for now |
 | iPads | One each at STORE, TPT and the Turkey tent |
 | Prices | Not in the app |
 | Framework | Django |
 | Screen alert | Slow radiating glow, after the POC |
-| History | A page under the ☰ menu that counter staff can look back through |
+| History | A page under the ☰ menu that counter staff can look back through. Records where, not who (one login per device) |
+| Call-back list | An optional feature for later, not in the POC |
 
 ## 11. Open questions
 
-1. **Call-back list:** note who asked about which size while orders are paused,
-   so the farm can call them back once the counts are in. Wanted?
-2. **Order numbers each year:** start again at 1 every season? (Assumed yes.)
-3. **One login per device:** is it enough for History to show *where* something happened, not *who*?
-4. **Wholesale (later):** how are wholesale orders different?
+1. **Wholesale (later):** how are wholesale orders different?

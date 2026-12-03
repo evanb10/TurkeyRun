@@ -30,9 +30,9 @@ binders and the shouting, on 3 iPads at the same time.
 | Order numbers counting up from 1 | Prices and payment (not wanted at all) |
 | Guest here → Runner Queue → runner **Clear** = order complete | Slow radiating glow (and maybe a sound) for new calls on the runner screen |
 | Size change and walk-up sale, using live free counts | Barn vs. tent counts: end-of-day check, low-stock warning in the tent |
-| Nightly total recount and live stock by size | Call-back list (waiting on your answer, see section 12) |
+| Nightly total recount and live stock by size | Call-back list (an optional feature for later) |
 | Morning pull sheet, printable | Polished design and iPad-specific layout |
-| History log, reviewable by counter staff | Per-person logins (the POC uses one login per device) |
+| History log, reviewable by counter staff: records **where** each action happened | Per-person names in History (not needed: where is enough) |
 | One login per device, nightly backup, Docker | HTTPS (the POC runs plain HTTP on the farm's own Wi-Fi) |
 
 ## 3. Architecture
@@ -62,7 +62,7 @@ Key decisions:
 | Live updates | **Polling.** The Runner Queue asks every 2 s; other pages refresh when used | With 3 devices this is light work, and it's much simpler than WebSockets. It also recovers by itself after a Wi-Fi blip |
 | Business rules | All in `services.py`. Each rule runs as **one database transaction** with a conditional update | Two taps at once can't both succeed (P3, P4). The rules are easy to test without a browser |
 | Database | SQLite in WAL mode, with Django's `transaction_mode: "IMMEDIATE"` and a busy timeout | WAL lets several devices read while one writes. IMMEDIATE avoids "database is locked" errors when two writes collide |
-| Logins | Django's built-in login, **one account per device**: `store`, `tpt`, `tent`, `office` | 2 readers share each iPad, so personal logins would get in the way. History records which place did what |
+| Logins | Django's built-in login, **one account per device**: `store`, `tpt`, `tent`, `office` | 2 readers share each iPad, so personal logins would get in the way. History records which place did what, and that is enough |
 | Device place | Each device picks Store / TPT / Turkey tent / Office once, and it's remembered | Lets "Guest here" record the counter and History record the place, with no extra taps |
 | htmx file | Kept inside the project, not loaded from the internet | Works even if the farm's internet is down |
 | Times | Stored in UTC and shown in the farm's local time zone | Django's standard, and avoids clock-change surprises |
@@ -274,7 +274,6 @@ Each step ends with something that can be tried on a real iPad.
 | Turkey tent iPad screen locks | Auto-Lock set to Never, kept plugged in, Guided Access to keep the queue page on screen |
 | "Database is locked" errors | WAL + IMMEDIATE transactions + busy timeout. About 750 pickups a day is a few thousand small writes, on average far fewer than one a second |
 | Plain HTTP on the Wi-Fi | iPads and the farm machine go on the staff network, kept apart from any customer Wi-Fi. HTTPS is planned for v1 |
-| Shared logins: History shows places, not people | Fine for the POC. Per-person names can be added later |
 | Recount done while pickups are still happening | Plan says to recount after pickups end. The stock page shows the time of the last count |
 
 ## 11. Decisions so far
@@ -286,19 +285,15 @@ Each step ends with something that can be tried on a real iPad.
 | Packing counts | Fri, Sat and Sun nights, each a **total recount** |
 | Sunday pickups | Few. Served from what was packed Fri and Sat |
 | Pickup in parts | No. Orders are picked up whole |
-| Order numbers | Count up from 1 |
+| Order numbers | Count up from 1 and start again each season. Number + season is unique |
 | Sizes | 8–10 lb up to 28–30 lb for now |
 | Devices | 3 iPads (STORE, TPT, Turkey tent) + the farm machine |
 | Prices | Not in the app |
 | Framework | Django |
 | Runner screen alert | A slow radiating glow, but after the POC |
+| History | Records **where** (Store / TPT / Turkey tent / Office), not who. One login per device |
+| Call-back list | An optional feature for later, not in the POC |
 
 ## 12. Open questions
 
-1. **Call-back list:** while orders are paused for packing, staff would type in
-   the name, phone and size wanted for each person who asks. After the count,
-   the list sits next to the free numbers, so the farm can call those people
-   back instead of waiting for them to remember. Worth adding after the POC?
-2. **Order numbers each year:** do they start again at 1 every season? (Assumed yes.)
-3. **One login per device:** is it enough for History to show *where* something
-   happened (Store / TPT / Turkey tent) rather than *who* did it?
+None for the POC. Before wholesale orders are added, we'll need to know how they differ from retail orders.

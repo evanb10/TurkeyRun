@@ -60,7 +60,7 @@ Starting data: 11 turkey sizes, 8–10 lb up to 28–30 lb. No price column: the
 |---|---|---|
 | id | integer, PK | board: PKEY |
 | season_year | FK → season | |
-| order_number | integer | The number the guest is given. Counts up from 1. **Unique within a season** (Assumption: starts again at 1 each year) |
+| order_number | integer | The number the guest is given. Counts up from 1 and starts again each season. **Number + season is unique** (a database constraint) |
 | customer_id | FK → customer, optional | board: cust_ID. Can be empty only for walk-ups |
 | source | `phone` / `in_person` / `messenger` / `email` / `walk_up` | How the order came in |
 | order_date | timestamp | board: ord_date |
@@ -117,7 +117,7 @@ unique constraint on `order_id` where `status = 'waiting'` (Django `UniqueConstr
 | details | JSON | e.g. `{"from": "2 × 12–14", "to": "2 × 10–12"}` or the refusal reason |
 
 ### device user [Django's built-in User]
-One account per device: `store`, `tpt`, `tent`, `office`. Managed in Django admin.
+One account per device: `store`, `tpt`, `tent`, `office`. Managed in Django admin. History records **where** something happened (the place), which is enough. It doesn't record who.
 
 ## Stock maths
 
@@ -148,4 +148,4 @@ on hand is 1 too low until the next recount. This is rare, and History shows it.
   returns to the barn. That would be a `stock_movement` table with `from_place`
   / `to_place`, drafted in v0.3 of this document.
 - **Wholesale:** an `order_type` column on order_h.
-- **Per-person names in History:** a short staff list to pick from on each device.
+- **Call-back list** (optional): a small table with name, phone, size wanted, date asked, and whether they were called back.
