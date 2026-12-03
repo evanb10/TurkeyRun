@@ -1,19 +1,19 @@
-# TurkeyRun: Data model (draft v0.1)
+# TurkeyRun: Data model (draft v0.2)
 
 This starts from the whiteboard tables (CUSTOMER, ORDER_H, ORDER_D, ITEM). It
-adds what pickups, size changes and stock tracking need. Column names on the
-whiteboard are noted as "board: …".
+adds what calling, pickups, size changes and stock counts need. Column names on
+the whiteboard are noted as "board: …".
 
 ```mermaid
 erDiagram
     CUSTOMER ||--o{ ORDER_H : places
     ORDER_H ||--|{ ORDER_D : contains
     ITEM ||--o{ ORDER_D : "ordered as"
+    ORDER_H ||--o{ RUNNER_CALL : "called as"
     ITEM ||--o{ STOCK_MOVEMENT : "moved as"
     ORDER_H ||--o{ STOCK_MOVEMENT : "pickup or walk-up"
-    ORDER_H ||--o{ ORDER_EVENT : "history"
+    ORDER_H ||--o{ ORDER_EVENT : history
     STAFF ||--o{ ORDER_EVENT : "done by"
-    STAFF |o--o{ ORDER_H : "picked up by"
 
     CUSTOMER {
         int id PK
@@ -27,7 +27,6 @@ erDiagram
         int customer_id FK
         date pickup_date
         string status
-        int picked_up_by FK
     }
     ORDER_D {
         int id PK
@@ -40,6 +39,13 @@ erDiagram
         string description
         decimal min_weight_lb
         decimal max_weight_lb
+    }
+    RUNNER_CALL {
+        int id PK
+        int order_id FK
+        string counter
+        datetime called_at
+        string status
     }
     STOCK_MOVEMENT {
         int id PK
@@ -64,15 +70,15 @@ erDiagram
 
 **No.** Each size is one row in ITEM, for example `Turkey 18–20 lb`. Instead of
 a text weight field, ITEM gets two **optional** number columns,
-`min_weight_lb` and `max_weight_lb`. Products sold without a weight leave them empty.
+`min_weight_lb` and `max_weight_lb`. Ducks, pies and other products leave them
+empty, or fill them in if they're sold by size too.
 
 Why this keeps ITEM general enough:
-- Turkeys and any future product are ordered the same way (ORDER_D → ITEM).
+- One order can mix turkeys, ducks and pies, all as lines in ORDER_D pointing at ITEM.
 - A size change just points the order line at a different item.
 - Weights stored as numbers sort correctly, which makes "one size up / one size down" easy.
-- Packaged turkeys are **counted by size**, not tracked one by one, so there's no
-  need for a table of individual birds. If prices per pound are ever needed, add
-  an optional `actual_weight_lb` to ORDER_D and fill it in at pickup.
+- Turkeys are **counted by size** (the Sunday count), not tracked one by one, so
+  there's no need for a table of individual birds.
 
 ## Tables
 
@@ -92,36 +98,38 @@ Why this keeps ITEM general enough:
 |---|---|---|
 | id | integer, PK | board: PKEY |
 | description | text | board: Desc, e.g. `Turkey 18–20 lb` |
-| category | text | `turkey` for now |
+| category | text | `turkey` in v1. Later `duck`, `pie`, … |
 | min_weight_lb | decimal, optional | Replaces board "Weight: Str?" |
 | max_weight_lb | decimal, optional | |
 | sort_order | integer | Order on screen |
 | active | boolean | Hide an item without deleting it |
 | notes | text, optional | board: Notes. Board "Photo?" is put off until later |
 
-Starting data: 11 turkey sizes, 8–10 lb up to 28–30 lb.
+Starting data: 11 turkey sizes, 8–10 lb up to 28–30 lb. No price column: the app doesn't handle prices.
 
 ### order_h (one row per order)
 | Column | Type | Notes |
 |---|---|---|
 | id | integer, PK | board: PKEY |
-| order_number | integer, unique | The number the guest is given |
+| order_number | integer, unique | The number the guest is given and says at the counter |
 | customer_id | FK → customer | board: cust_ID |
 | order_type | `retail` / `wholesale` | Board menu "POS" = retail. v1 is retail only |
 | source | `phone` / `in_person` / `messenger` / `email` / `walk_up` | How the order came in |
 | order_date | timestamp | board: ord_date |
-| pickup_date | date | board: pickup-date. One of the 4 pickup days |
-| usual_counter | `store` / `tpt` | The counter the order is marked for. The guest can still go to either |
+| pickup_date | date | board: pickup-date. The **scheduled** day. Guests often come on another day: the app flags it but never blocks |
 | status | `open` / `picked_up` / `cancelled` | |
 | picked_up_at | timestamp, optional | |
-| picked_up_counter | `store` / `tpt`, optional | |
+| picked_up_counter | `store` / `tpt`, optional | Where it was actually picked up |
 | picked_up_by | FK → staff, optional | |
 | notes | text, optional | |
 | updated_at | timestamp | |
 
+There's no "usual counter" column. Guests can use either counter and every
+turkey comes from the Turkey tent, so only the counter actually used is recorded.
+
 The season is the year of `pickup_date`, so the same tables work year after year.
 
-**(Assumption)** An order is picked up all at once, not in parts (see requirements, question 6).
+**(Assumption)** An order is picked up all at once, not in parts (requirements, question 3).
 
 ### order_d (one row per item on an order)
 | Column | Type | Notes |
@@ -131,22 +139,40 @@ The season is the year of `pickup_date`, so the same tables work year after year
 | item_id | FK → item | board: Item_PKEY |
 | quantity | integer | board: Quantity |
 
-### stock_movement (new: stock record)
-Every time turkeys enter, move between places or leave, a row is added. Rows
-are never edited. To fix a mistake, add a correcting row.
+### runner_call (new: the Turkey tent's to-do list)
+A counter calls an order, and the runner screen shows it until the turkey reaches the counter.
+
+| Column | Type | Notes |
+|---|---|---|
+| id | integer, PK | |
+| order_id | FK → order_h | |
+| counter | `store` / `tpt` | Where the runner takes it |
+| called_at | timestamp | The runner screen lists oldest first |
+| called_by | FK → staff | |
+| status | `waiting` / `done` / `cancelled` | Becomes `done` when the order is marked picked up |
+| done_at | timestamp, optional | |
+
+A call is only allowed while the order is `open` and has no other `waiting` call.
+That catches "already picked up" **before** a runner is sent.
+
+### stock_movement (new: the running count)
+Every time turkeys are counted, moved or leave, a row is added. Rows are never
+edited. To fix a mistake, add a correcting row.
 
 | Column | Type | Notes |
 |---|---|---|
 | id | integer, PK | |
 | item_id | FK → item | Which size |
-| from_place | `barn` / `tent` / empty | Empty = newly packaged stock |
+| from_place | `barn` / `tent` / empty | Empty = stock coming into the system (the Sunday count) |
 | to_place | `barn` / `tent` / empty | Empty = left with a guest, or written off |
 | quantity | integer | |
-| reason | `packaged` / `morning_transfer` / `return_to_barn` / `pickup` / `walk_up` / `adjustment` | |
+| reason | `sunday_count` / `morning_transfer` / `restock` / `return_to_barn` / `pickup` / `walk_up` / `adjustment` | |
 | order_id | FK → order_h, optional | Filled in for pickups and walk-ups |
 | created_at, created_by | | |
 
 **Stock at a place** = everything moved in − everything moved out.
+**Total stock** = barn + tent. This is the automated version of today's
+"count on Sunday, then count down from pickups".
 
 ### order_event (new: history)
 | Column | Type | Notes |
@@ -155,8 +181,8 @@ are never edited. To fix a mistake, add a correcting row.
 | order_id | FK → order_h | |
 | at | timestamp | |
 | staff_id | FK → staff | |
-| device_place | `store` / `tpt` / `back_room` | Comes from the device's setting |
-| action | `created` / `edited` / `size_changed` / `sent_to_runner` / `picked_up` / `cancelled` | |
+| device_place | `store` / `tpt` / `turkey_tent` | Comes from the device's setting |
+| action | `created` / `edited` / `size_changed` / `called` / `picked_up` / `cancelled` | |
 | details | JSON | e.g. `{"from": "14–16", "to": "16–18"}` |
 
 ### staff (new)
@@ -166,17 +192,19 @@ are never edited. To fix a mistake, add a correcting row.
 | name | text | |
 | active | boolean | |
 
+In Django this can be the built-in user table.
+
 ## Key calculations
 
 **Free turkeys of size S** (decides whether a size change or walk-up sale can happen):
 
 ```
-free(S) = stock of S in barn + tent − quantity of S on open orders
+free(S) = total stock of S − quantity of S on open orders
 ```
 
 Check that the bookkeeping balances:
-- *Pickup:* the turkey leaves the tent and the order closes. Both numbers drop
-  by the same amount, so **free stays the same**.
+- *Pickup (on the right day or not):* the turkey leaves the tent and the order
+  closes. Both numbers drop by the same amount, so **free stays the same**.
 - *Walk-up sale:* the turkey leaves and there was no open order for it. **Free drops by 1.**
 - *Size change from A to B:* open orders for A go down by 1 and for B up by 1.
   **free(A) +1, free(B) −1.**
@@ -184,13 +212,16 @@ Check that the bookkeeping balances:
 **Morning pull sheet for size S on day D:**
 
 ```
-bring_down(S, D) = max(0, open quantity of S due on day D or earlier − stock of S in tent)
+bring_down(S, D) = max(0, open quantity of S scheduled for day D or earlier − stock of S in tent)
 ```
 
-Whether orders from earlier days count depends on what happens to orders nobody
-picks up (requirements, question 2). The sum works whether leftovers stay in the
-tent overnight or go back to the barn, as long as moves back to the barn are recorded.
+- Orders from earlier days that are still open are included, because guests
+  who missed their day often come later.
+- Guests who come **early** are served from what's in the tent. The low-stock
+  warning (requirements, S2) and a recorded `restock` trip cover the gap.
+- If leftovers go back to the barn each night (requirements, question 1),
+  recording the `return_to_barn` empties the tent count, and the sum still works.
 
-**Marking picked up never double-counts.** It is one database step:
+**No double pickups, at the database level.** Marking picked up is one step:
 `UPDATE order_h SET status = 'picked_up', … WHERE id = ? AND status = 'open'`.
 If no row changes, someone else already picked it up, and the app shows who, where and when.

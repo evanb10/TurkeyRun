@@ -1,7 +1,7 @@
-# TurkeyRun: Requirements (draft v0.1)
+# TurkeyRun: Requirements (draft v0.2)
 
 **Status:** Draft for review. Lines marked **(Assumption)** still need confirming.
-Open questions are in section 7.
+Open questions are in section 8.
 
 **Target:** Thanksgiving 2027 (Thursday, Nov 25, 2027). Pickup days are
 **Sunday, Nov 21 to Wednesday, Nov 24, 2027**.
@@ -16,120 +16,139 @@ keeps its own copy of the order binder. The copies drift apart, so neither
 counter knows what has already been picked up at the other.
 
 **Goal:** replace both binders with one shared order system that every counter
-sees and updates live.
+sees and updates live. It also keeps the running count of turkeys by size,
+which is done by hand today.
 
 ## 2. Places
 
-| Place | What it is | Role |
-|---|---|---|
-| **TBARN** (Turkey Barn) | Storage for packaged turkeys | Holds all the stock |
-| **TURKEYS tent** (the "back room") | Holiday tent | Holds the day's turkeys. Runners carry turkeys from here to **both** counters |
-| **STORE** | The farm store | Takes all orders. Pickup counter where guests can also shop for other products |
-| **TPT** (Turkey Pickup Tent) | Pop-up tent for the holidays | Main pickup counter for turkey-only orders |
+| Place | What it is | Role | iPad |
+|---|---|---|---|
+| **TBARN** (Turkey Barn) | Storage for packaged turkeys | Holds all the stock | No |
+| **Turkey tent** ("TURKEYS" on the whiteboard) | Holiday tent | Turkeys are brought down here every morning. Runners take turkeys from here to **both** counters | Yes |
+| **STORE** | The farm store | Takes all orders. Pickup counter. Guests can also shop here | Yes |
+| **TPT** (Turkey Pickup Tent) | Pop-up holiday tent | Pickup counter | Yes |
 
-Guests can pick up at **either** counter, whatever counter their order is marked for.
+Guests can pick up at **either** counter. Every turkey comes from the Turkey
+tent, whichever counter the guest uses.
 
 ## 3. How it works today
 
 ### Taking orders
 Orders come in by phone, in person, Facebook Messenger and email. Store staff
 write every order by hand in the store binder. A duplicate binder is kept at
-the TPT.
+the TPT. Every order is given a pickup day.
+
+### Stock counts
+- **Sunday** (first pickup day): count the stock, by size.
+- **Each day after:** count down from Sunday's number using the orders that were picked up.
 
 ### Each pickup morning
 1. Count the day's orders **by size**.
-2. Bring that many turkeys of each size from TBARN down to the TURKEYS tent.
+2. Bring that many turkeys of each size from TBARN down to the Turkey tent.
 
-### At the counter
+### At the counter (STORE or TPT)
 1. The guest gives their order number.
-2. A reader looks up the order and calls it out.
-3. A runner fetches the turkey from the TURKEYS tent and brings it to the counter.
+2. A reader looks up the order and calls the number out.
+3. A runner takes the turkey from the Turkey tent and runs it to the counter that called.
 4. The guest leaves with the turkey.
 
 ### Exceptions
+- **Wrong-day pickups (common):** guests often forget their day and come on another one. They are still served.
 - **Size changes:** a guest asks for a bigger or smaller turkey, and the farm
   moves them up or down a size. To do that, staff need to know which sizes are
   still free, and that depends on what has been picked up at **both** counters.
   **This is the main pain point.**
 - **Walk-up sales:** now and then, when there are extra turkeys of a size, they
-  are sold to someone without an order. **(Assumption: this can happen at either counter.)**
+  are sold to someone without an order. This can happen at either counter.
 
-### Scale
+### Scale and staff
 - A few thousand orders per season, spread over the 4 pickup days. If there are
   3,000 orders, that is about 750 a day on average.
-- Staff: 4 people, with 2 readers at each counter. (To confirm, see question 5.)
+- 4 people work the counters, with 2 readers at each counter. They share one iPad per counter.
 
-## 4. Turkey sizes
+## 4. Products and sizes
 
-Weight ranges in 2 lb steps from 8 to 30 lb, which makes **11 sizes**:
+An order can hold several items: several turkeys, and later ducks, pies and so
+on. **v1 handles turkeys only**, but the data model is built so other products
+can be added.
+
+Turkeys are sold in weight ranges, 2 lb steps from 8 to 30 lb, which makes **11 sizes**:
 
 `8–10, 10–12, 12–14, 14–16, 16–18, 18–20, 20–22, 22–24, 24–26, 26–28, 28–30`
+
+**The app does not handle prices or payment.**
 
 ## 5. Scope for v1 (Thanksgiving 2027)
 
 ### Must have
 | # | Requirement |
 |---|---|
-| M1 | **Enter an order:** customer (name, phone), turkey size(s) and quantity, pickup day, usual counter, how it came in (phone / in person / Messenger / email), notes. The system gives it an order number. |
-| M2 | **Find an order in seconds** by order number, name or phone. |
-| M3 | **Mark an order picked up.** Record which counter, the time and the staff member. Every device sees the change within a few seconds. If someone else already marked it, the second attempt is **refused** with a message saying who, where and when. |
-| M4 | **Change an order's size**, seeing how many of each size are free before confirming. The change is logged. |
-| M5 | **Record a walk-up sale** quickly, so the free counts stay correct. |
-| M6 | **Live stock by size:** in stock, still owed to open orders, picked up, and **free**. |
-| M7 | **Morning pull sheet:** how many of each size to bring from TBARN to the TURKEYS tent today. Printable. |
-| M8 | **Paper backup:** a printable list of today's pickups in case the server or Wi-Fi goes down. |
-| M9 | **History:** every create, edit, size change, pickup and cancellation is kept with who, when and where. |
-| M10 | **Each device knows where it is** (Store / TPT / Back room), so what staff do on it is tagged with that place automatically. |
-| M11 | **Login required.** The app holds customer names and phone numbers. |
-| M12 | **Nightly database backup**, kept on a different device from the server. |
+| M1 | **Enter an order:** customer (name, phone), turkeys (size and quantity, several lines allowed), pickup day, how it came in (phone / in person / Messenger / email), notes. The system gives it an order number. |
+| M2 | **Find an order in seconds** by order number, name or phone, on **any** day. Orders for another day are flagged (e.g. "scheduled for Tuesday") but never blocked. |
+| M3 | **Call an order** to the Turkey tent. If it was already picked up, the call is **refused**, with a message saying where, when and by whom. |
+| M4 | **Runner screen** (Turkey tent iPad): a live list of called orders, oldest first. Each shows the order number, size(s) and quantity, and which counter to take it to. |
+| M5 | **Mark an order picked up** when it is handed over. This records the counter, time and staff member, and takes the turkeys off stock. Every device sees it within a few seconds. Two counters can never both succeed. |
+| M6 | **Change an order's size**, seeing how many of each size are free before confirming. The change is logged. |
+| M7 | **Record a walk-up sale** at either counter, so the counts stay correct. |
+| M8 | **Live stock by size.** The Sunday count is entered once, and pickups and walk-ups count it down automatically. The screen shows: in stock, still owed to open orders, and **free**. |
+| M9 | **Morning pull sheet:** how many of each size to bring from TBARN to the Turkey tent today. It counts today's orders plus earlier days' orders still waiting. Printable. |
+| M10 | **Paper backup:** printable lists of today's pickups and of every order still to be picked up, in case the server or Wi-Fi goes down. |
+| M11 | **History:** every create, edit, size change, call, pickup and cancellation is kept with who, when and where. |
+| M12 | **Each device knows where it is** (Store / TPT / Turkey tent), so what staff do on it is tagged with that place automatically. |
+| M13 | **Login required.** The app holds customer names and phone numbers. |
+| M14 | **Nightly database backup**, kept on a different device from the server. |
 
 ### Should have
 | # | Requirement |
 |---|---|
-| S1 | **Back-room screen** (a third iPad in the TURKEYS tent). A counter sends an order to the back room. The runner sees a list (order number, size(s), which counter) and marks each one as brought out. This replaces calling orders out. |
-| S2 | **Returning customers:** when entering an order, find an existing customer instead of typing them in again. |
+| S1 | **Returning customers:** when entering an order, find an existing customer instead of typing them in again. |
+| S2 | **Low-stock warning on the runner screen**, e.g. "only 2 of size 18–20 left in the tent", so someone fetches more from the barn before it runs out. Recording that trip keeps the counts right. |
 
-### Later (not v1)
-- Other farm products. The data model already supports them, but v1 screens are turkey-only.
+### Not in v1
+- Other products (ducks, pies, …). The data model supports them, but v1 screens are turkey-only.
 - Wholesale orders. ("POS" on the whiteboard means retail, i.e. not wholesale.)
 - Analytics.
-- Prices and payments, unless they turn out to be needed (question 1).
+- Prices and payments.
 - Connecting to Messenger or email. Not planned: orders will still be typed in by hand.
 
 ## 6. Non-functional requirements
 
-- **Browser-based:** runs in Safari on iPad (and on any phone or laptop). No App Store.
-- **Self-hosted on the farm machine, on site.** iPads reach it over the farm Wi-Fi.
+- **Browser-based:** runs in Safari on iPad, and also on any phone or laptop. No App Store.
+- **Self-hosted on the farm machine, on site.** All 3 iPads reach it over the farm Wi-Fi.
   **(Assumption: the store and both tents are on the same network as the farm machine.)**
 - **Live:** a change on one device appears on the others within about 2–3 seconds.
 - **Fast lookup:** finding an order takes a few seconds at most.
 - **No double pickups:** the server checks whether an order is still open and
   marks it picked up as one step, so two counters can't both succeed.
 - **Easy to move:** packaged with Docker, with the data in one SQLite file. It
-  can move to another machine, or to the cloud, without code changes.
-- **Devices:** at least one iPad per counter, plus one in the back room.
+  can move to another machine without code changes.
+- **Devices:** 3 iPads (STORE, TPT, Turkey tent), plus the farm machine for entering orders and admin.
 - **Getting the farm machine ready for the season:** turn off sleep and automatic
   updates, keep it plugged in (a battery backup is worth considering), and
   check the backups.
-- **Dry run:** test with practice orders on all devices a few weeks before pickup week.
+- **Dry run:** test with practice orders on all 3 iPads a few weeks before pickup week.
 
-## 7. Open questions
+## 7. Proposed technical approach
 
-1. **Prices and payment:** does the app need to track price or payment? If so,
-   is the price per pound (actual weight) or a flat price per size? Do guests
-   pay when they order or at pickup?
-2. **Pickup day:** is every order given a pickup day? Can a guest come on a
-   different day? What happens to orders nobody picks up?
-3. **Stock counts:** does the farm know how many turkeys of each size are
-   packaged, and when? Do orders for a size ever outnumber the packaged turkeys of that size?
-4. **End of day:** do leftover turkeys stay in the TURKEYS tent overnight, or go back to TBARN?
-5. **Staff and devices:** is it 4 people in total, or 4 at each counter? Does
-   each reader need their own iPad (2 per counter), or do they share one?
-6. **Orders with several turkeys:** can one order hold several turkeys, or mixed
-   sizes? Is it ever picked up in parts?
-7. **Order numbers:** is there a numbering system today that should carry on?
-8. **Sizes:** any turkeys under 8 lb or over 30 lb? Does a bird of exactly
-   10.0 lb count as 8–10 or 10–12? (This is only for labelling. The app tracks sizes, not exact weights.)
-9. **Wholesale:** confirmed as "later"? How are wholesale orders different?
-10. **Tech:** which programming languages or frameworks are you comfortable
-    maintaining? The stack should be one you can look after.
+| Part | Choice | Why |
+|---|---|---|
+| Language | Python | Your choice |
+| Web framework | **Django** | Comes with login, database migrations, and an admin screen for staff, customers and products, so less code to write and maintain |
+| Pages | Built on the server, with **htmx** for live updates | No separate JavaScript front end to build. Each iPad checks for changes every 2–3 seconds, which is plenty for 3 devices |
+| Database | **SQLite** (WAL mode) | One file, easy to back up, and more than fast enough for a few thousand orders and 3 devices |
+| Running it | **Docker** on the farm machine | Same setup every year, and easy to move to another machine |
+
+## 8. Open questions
+
+1. **Turkeys left over at the end of the day:** do they stay in the Turkey tent
+   overnight, or go back to the barn? This decides whether the morning pull sheet
+   subtracts what's still in the tent.
+2. **Size changes before Sunday:** until the Sunday count is entered, the app
+   can show how many orders there are per size but not how many turkeys are free.
+   Is that OK, or is a count available earlier (for example right after packaging)?
+3. **Picking up in parts:** can an order with several turkeys be picked up at different times?
+   **(Assumption: no, the whole order is picked up at once.)**
+4. **Order numbers:** is there a numbering system today that should carry on?
+5. **Sizes:** any turkeys under 8 lb or over 30 lb?
+6. **Wholesale:** how are wholesale orders different, for when they're added later?
+7. **Framework:** is Django OK, or is there a Python framework you'd rather maintain?
