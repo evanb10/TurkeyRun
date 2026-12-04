@@ -122,8 +122,8 @@ LOGOUT_REDIRECT_URL = "login"
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 60  # 60 days
 
 LANGUAGE_CODE = "en-us"
-# Times are stored in UTC and shown in the farm's local time zone.
-TIME_ZONE = os.environ.get("TURKEYRUN_TIME_ZONE", "UTC")
+# Times are stored in UTC and shown in the farm's time zone: New York (US Eastern).
+TIME_ZONE = os.environ.get("TURKEYRUN_TIME_ZONE", "America/New_York")
 USE_I18N = True
 USE_TZ = True
 

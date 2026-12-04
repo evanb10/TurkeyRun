@@ -65,7 +65,7 @@ Key decisions:
 | Logins | Django's built-in login, **one account per device**: `store`, `tpt`, `tent`, `office` | 2 readers share each iPad, so personal logins would get in the way. History records which place did what, and that is enough |
 | Device place | Each device picks Store / TPT / Turkey tent / Office once, and it's remembered | Lets "Guest here" record the counter and History record the place, with no extra taps |
 | htmx file | Kept inside the project, not loaded from the internet | Works even if the farm's internet is down |
-| Times | Stored in UTC and shown in the farm's local time zone | Django's standard, and avoids clock-change surprises |
+| Times | Stored in UTC and shown in the farm's time zone, New York (US Eastern) | Django's standard, and avoids clock-change surprises |
 
 ### 3.3 Code layout
 
